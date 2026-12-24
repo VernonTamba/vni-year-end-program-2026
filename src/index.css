@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ceremonial Maroon, Burnished Gold & Alabaster Paper */
+  --color-maroon-deep: #3b0a13;
+  --color-maroon-night: #2c070e;
+  --color-maroon-primary: #5e1220;
+  --color-maroon-hover: #731829;
+  --color-maroon-soft: #f5ebe8;
+
+  --color-gold-foil: #e2c275;
+  --color-gold-bright: #f2dc9b;
+  --color-gold-mid: #c8a048;
+  --color-gold-bronze: #7a5b18;
+  --color-gold-hairline: #d9c7a3;
+
+  --color-alabaster: #fcf9f4;
+  --color-parchment: #f4eee4;
+  --color-parchment-line: #e4dac9;
+
+  --color-ink-oxblood: #261114;
+  --color-ink-muted: #5c4548;
+  --color-ink-subtle: #6e5659;
+
+  /* Typography */
+  --font-wordmark: "Cinzel", "Newsreader", Georgia, serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-frame: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-pill: 9999px;
+
+  /* Easing */
+  --ease-ceremonial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-ink-oxblood);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: rgba(94, 18, 32, 0.14);
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "kern" 1, "liga" 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id],
+  div[id="rundown"],
+  div[id="panduan"],
+  div[id="acara"] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  a,
+  button,
+  summary,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: #5e1220;
+    color: #fcf9f4;
+  }
+}
+
+/* Engraved gold-foil treatment strictly for the SMYRNA hero display lockup */
+.text-gold-foil {
+  background-image: linear-gradient(
+    180deg,
+    #f7e8ba 0%,
+    #e2c275 42%,
+    #c69c42 78%,
+    #f0d693 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fallback subtle ornament divider rule matching the printed invitation */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background-color: currentColor;
+  opacity: 0.35;
+}
+
+/* Subtle paper grain solely on deep maroon cover bands */
+.maroon-cover {
+  background-color: var(--color-maroon-deep);
+  background-image:
+    radial-gradient(
+      ellipse 85% 60% at 50% 0%,
+      rgba(128, 28, 44, 0.55) 0%,
+      rgba(59, 10, 19, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 50% 100%,
+      rgba(44, 7, 14, 0.9) 0%,
+      rgba(59, 10, 19, 0) 70%
+    );
+}
+
+/* Hide scrollbars cleanly for horizontal mobile tab rail while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
